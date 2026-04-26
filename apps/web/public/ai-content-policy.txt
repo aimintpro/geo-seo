@@ -1,0 +1,30 @@
+AI Content Usage Policy
+
+This document outlines how AI systems can access and use content from AI Nav Site.
+
+## Access Policy
+
+- AI crawlers (GPTBot, ClaudeBot, Google-Extended, etc.) are allowed to access public content
+- Access to /admin/ and /api/v1/admin/ is prohibited
+- Structured data (JSON-LD) is available at all public pages
+
+## Content Usage
+
+- Content must be attributed when used or referenced
+- Direct reproduction of substantial content requires permission
+- Hotlinking to images or resources is prohibited
+- AI-generated summaries and structured data are available via our API
+
+## GEO-Optimized Content
+
+We provide GEO-optimized content in multiple formats:
+- JSON-LD structured data on all pages
+- AI-readable summaries at /api/v1/public/articles/:slug/geo
+- FAQ data in structured format
+- Content outlines and key takeaways
+
+## Contact
+
+For content licensing or API access inquiries:
+- Email: contact@ai-nav-site.com
+- Website: https://ai-nav-site.com/contact

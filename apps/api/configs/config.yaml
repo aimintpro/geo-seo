@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+database:
+  type: sqlite
+  path: ./data/geo_seo.db
+
+jwt:
+  secret: your-jwt-secret-key-change-in-production
+  expiry: 24h

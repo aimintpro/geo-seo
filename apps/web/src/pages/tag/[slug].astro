@@ -1,0 +1,58 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+
+const { slug } = Astro.params;
+
+const tag = {
+  name: 'Astro',
+  slug: 'astro',
+};
+
+const articles = [
+  {
+    title: 'Astro 4.0 完全指南',
+    slug: 'astro-4-guide',
+    excerpt: '探索 Astro 4.0 的新特性和最佳实践，帮助你构建更快、更高效的网站。',
+    category: { name: '前端开发', slug: 'frontend' },
+    tags: [
+      { name: 'Astro', slug: 'astro' },
+      { name: '前端', slug: 'frontend' }
+    ],
+    publishedAt: new Date('2024-01-15'),
+    readingTime: 8
+  }
+];
+---
+
+<PageLayout 
+  title={`标签: ${tag.name}`} 
+  description={`浏览所有关于 ${tag.name} 的文章`}
+>
+  <BreadcrumbSchema items={[
+    { name: '首页', url: '/' },
+    { name: `标签: ${tag.name}`, url: `/tag/${tag.slug}` }
+  ]} />
+  
+  <section class="py-12 bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl font-bold mb-4">
+        标签: <span class="text-primary-400">{tag.name}</span>
+      </h1>
+      <p class="text-xl text-gray-400">
+        共有 {articles.length} 篇文章
+      </p>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {articles.map((article) => (
+          <ArticleCard {...article} />
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

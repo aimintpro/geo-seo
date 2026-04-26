@@ -1,0 +1,173 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import NavCard from '@components/NavCard.astro';
+---
+
+<PageLayout title="AI 工具导航" description="探索最新的人工智能工具和资源">
+  <section class="py-12 bg-gray-900 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl font-bold mb-4">AI 工具导航</h1>
+      <p class="text-xl text-gray-400">发现和探索最新的人工智能工具</p>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">AI 写作工具</h2>
+        <a href="/nav/ai-writing" class="text-primary-600 hover:text-primary-700">
+          查看全部 →
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <NavCard 
+          title="ChatGPT"
+          description="OpenAI 开发的大型语言模型，支持对话、写作、编程等多种任务"
+          url="https://chat.openai.com"
+          logo="https://logo.clearbit.com/openai.com"
+          color="#10a37f"
+        />
+        <NavCard 
+          title="Claude"
+          description="Anthropic 开发的 AI 助手，专注于安全和有帮助的对话"
+          url="https://claude.ai"
+          logo="https://logo.clearbit.com/anthropic.com"
+          color="#d4a574"
+        />
+        <NavCard 
+          title="Notion AI"
+          description="Notion 内置的 AI 写作助手，帮助你更高效地写作和组织信息"
+          url="https://notion.so"
+          logo="https://logo.clearbit.com/notion.so"
+          color="#000000"
+        />
+        <NavCard 
+          title="Jasper"
+          description="专业的 AI 内容创作平台，支持营销文案、博客文章等多种内容类型"
+          url="https://jasper.ai"
+          logo="https://logo.clearbit.com/jasper.ai"
+          color="#ff4d00"
+        />
+        <NavCard 
+          title="Copy.ai"
+          description="AI 文案生成工具，快速创建营销文案和社交媒体内容"
+          url="https://copy.ai"
+          logo="https://logo.clearbit.com/copy.ai"
+          color="#7c3aed"
+        />
+        <NavCard 
+          title="Writesonic"
+          description="AI 写作助手，生成高质量文章、博客和营销内容"
+          url="https://writesonic.com"
+          logo="https://logo.clearbit.com/writesonic.com"
+          color="#2dd4bf"
+        />
+      </div>
+      
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">AI 图像工具</h2>
+        <a href="/nav/ai-image" class="text-primary-600 hover:text-primary-700">
+          查看全部 →
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <NavCard 
+          title="Midjourney"
+          description="强大的 AI 图像生成工具，通过文字描述创建惊艳的艺术作品"
+          url="https://midjourney.com"
+          logo="https://logo.clearbit.com/midjourney.com"
+          color="#000000"
+        />
+        <NavCard 
+          title="DALL-E 3"
+          description="OpenAI 的最新图像生成模型，理解复杂描述并生成高质量图像"
+          url="https://openai.com/dall-e-3"
+          logo="https://logo.clearbit.com/openai.com"
+          color="#10a37f"
+        />
+        <NavCard 
+          title="Stable Diffusion"
+          description="开源的 AI 图像生成模型，支持本地部署和自定义训练"
+          url="https://stability.ai"
+          logo="https://logo.clearbit.com/stability.ai"
+          color="#000000"
+        />
+        <NavCard 
+          title="Adobe Firefly"
+          description="Adobe 推出的 AI 图像生成工具，与 Creative Cloud 无缝集成"
+          url="https://adobe.com/firefly"
+          logo="https://logo.clearbit.com/adobe.com"
+          color="#ff0000"
+        />
+        <NavCard 
+          title="Canva AI"
+          description="Canva 的 AI 设计助手，快速创建社交媒体图片和演示文稿"
+          url="https://canva.com"
+          logo="https://logo.clearbit.com/canva.com"
+          color="#00c4cc"
+        />
+        <NavCard 
+          title="Remove.bg"
+          description="AI 背景移除工具，自动去除图片背景"
+          url="https://remove.bg"
+          logo="https://logo.clearbit.com/remove.bg"
+          color="#00b4b4"
+        />
+      </div>
+      
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-bold">AI 代码助手</h2>
+        <a href="/nav/ai-code" class="text-primary-600 hover:text-primary-700">
+          查看全部 →
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <NavCard 
+          title="GitHub Copilot"
+          description="GitHub 和 OpenAI 合作的 AI 编程助手，提供代码补全和生成"
+          url="https://github.com/features/copilot"
+          logo="https://logo.clearbit.com/github.com"
+          color="#6e5494"
+        />
+        <NavCard 
+          title="Cursor"
+          description="AI 代码编辑器，基于 GPT-4 提供智能代码生成和编辑"
+          url="https://cursor.sh"
+          logo="https://logo.clearbit.com/cursor.sh"
+          color="#7c3aed"
+        />
+        <NavCard 
+          title="Codeium"
+          description="免费的 AI 代码补全工具，支持多种编程语言"
+          url="https://codeium.com"
+          logo="https://logo.clearbit.com/codeium.com"
+          color="#09b6a2"
+        />
+        <NavCard 
+          title="Tabnine"
+          description="AI 代码助手，提供智能代码补全和重构建议"
+          url="https://tabnine.com"
+          logo="https://logo.clearbit.com/tabnine.com"
+          color="#6e5494"
+        />
+        <NavCard 
+          title="Replit AI"
+          description="Replit 的 AI 编程助手，在线编写和调试代码"
+          url="https://replit.com"
+          logo="https://logo.clearbit.com/replit.com"
+          color="#f26207"
+        />
+        <NavCard 
+          title="Amazon CodeWhisperer"
+          description="亚马逊的 AI 编程助手，提供代码建议和安全扫描"
+          url="https://aws.amazon.com/codewhisperer"
+          logo="https://logo.clearbit.com/amazon.com"
+          color="#ff9900"
+        />
+      </div>
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,6 @@
+Contact: mailto:contact@ai-nav-site.com
+Expires: 2025-12-31T23:59:59.000Z
+Encryption: https://keys.openpgp.org/search?q=contact@ai-nav-site.com
+Preferred-Languages: en, zh-CN
+Canonical: https://ai-nav-site.com/.well-known/security.txt
+Policy: https://ai-nav-site.com/security-policy

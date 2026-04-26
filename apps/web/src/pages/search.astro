@@ -1,0 +1,54 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+---
+
+<PageLayout title="搜索" description="搜索 AI 工具、技术文章和教程">
+  <section class="py-12 bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl font-bold mb-8 text-center">搜索</h1>
+      
+      <form action="/search" method="GET" class="max-w-2xl mx-auto">
+        <div class="flex gap-2">
+          <input 
+            type="search"
+            name="q"
+            placeholder="搜索文章、工具..."
+            class="input flex-1 text-lg"
+            required
+          />
+          <button type="submit" class="btn-primary px-8">
+            搜索
+          </button>
+        </div>
+      </form>
+      
+      <div class="mt-6 text-center text-gray-400">
+        <p>热门搜索：</p>
+        <div class="flex flex-wrap justify-center gap-2 mt-2">
+          <a href="/search?q=Astro" class="px-3 py-1 bg-gray-800 rounded-full text-sm hover:bg-gray-700">
+            Astro
+          </a>
+          <a href="/search?q=Go" class="px-3 py-1 bg-gray-800 rounded-full text-sm hover:bg-gray-700">
+            Go
+          </a>
+          <a href="/search?q=SEO" class="px-3 py-1 bg-gray-800 rounded-full text-sm hover:bg-gray-700">
+            SEO
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <h2 class="text-2xl font-bold mb-6">搜索结果</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="col-span-full text-center py-12 text-gray-500">
+          <p class="text-lg">输入关键词开始搜索...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageLayout>

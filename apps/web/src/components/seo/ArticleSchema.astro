@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  publishedAt: Date;
+  modifiedAt?: Date;
+  author?: {
+    name: string;
+    url?: string;
+  };
+  image?: string;
+  url: string;
+}
+
+const { 
+  title, 
+  description, 
+  publishedAt, 
+  modifiedAt,
+  author,
+  image,
+  url 
+} = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "datePublished": new Date(publishedAt).toISOString(),
+  "dateModified": modifiedAt ? new Date(modifiedAt).toISOString() : new Date(publishedAt).toISOString(),
+  "url": url,
+  ...(author && {
+    "author": {
+      "@type": "Person",
+      "name": author.name,
+      ...(author.url && { "url": author.url })
+    }
+  }),
+  ...(image && { "image": image }),
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Nav Site",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/logo.png"
+    }
+  }
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -1,0 +1,167 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import BreadcrumbSchema from '@components/seo/BreadcrumbSchema.astro';
+import ArticleSchema from '@components/seo/ArticleSchema.astro';
+import FAQSchema from '@components/seo/FAQSchema.astro';
+
+const { slug } = Astro.params;
+
+const article = {
+  title: 'Astro 4.0 完全指南',
+  slug: 'astro-4-guide',
+  excerpt: '探索 Astro 4.0 的新特性和最佳实践，帮助你构建更快、更高效的网站。',
+  content: `
+    <p>Astro 4.0 是迄今为止最重要的版本，带来了许多令人兴奋的新特性...</p>
+    <h2>新的视图过渡 API</h2>
+    <p>Astro 4.0 引入了内置的视图过渡支持，让页面切换更加流畅...</p>
+    <h2>改进的内容集合</h2>
+    <p>内容集合现在支持更好的类型安全和验证...</p>
+  `,
+  category: { name: '前端开发', slug: 'frontend' },
+  tags: [
+    { name: 'Astro', slug: 'astro' },
+    { name: '前端', slug: 'frontend' }
+  ],
+  publishedAt: new Date('2024-01-15'),
+  readingTime: 8,
+  author: {
+    name: 'Admin',
+    url: 'https://ai-nav-site.com/about'
+  },
+  coverImage: 'https://picsum.photos/1200/630'
+};
+
+const faqItems = [
+  {
+    question: 'Astro 4.0 的主要新特性是什么？',
+    answer: 'Astro 4.0 带来了视图过渡 API、改进的内容集合、新的图像优化等功能。'
+  },
+  {
+    question: '如何升级到 Astro 4.0？',
+    answer: '可以使用 npm install astro@4 命令升级到最新版本。'
+  }
+];
+
+const relatedArticles = [
+  {
+    title: 'Vue 3.4 新特性抢先看',
+    slug: 'vue-3-4-preview',
+    excerpt: 'Vue 3.4 带来了许多令人兴奋的新特性...'
+  },
+  {
+    title: 'React Server Components 入门',
+    slug: 'react-server-components',
+    excerpt: '了解 React Server Components 如何改变前端开发...'
+  }
+];
+---
+
+<PageLayout 
+  title={article.title} 
+  description={article.excerpt}
+  ogImage={article.coverImage}
+>
+  <BreadcrumbSchema items={[
+    { name: '首页', url: '/' },
+    { name: '博客', url: '/blog' },
+    { name: article.title, url: `/blog/${article.slug}` }
+  ]} />
+  
+  <ArticleSchema 
+    title={article.title}
+    description={article.excerpt}
+    publishedAt={article.publishedAt}
+    author={article.author}
+    image={article.coverImage}
+    url={Astro.url.href}
+  />
+  
+  {faqItems.length > 0 && <FAQSchema items={faqItems} />}
+  
+  <article class="py-16">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <header class="mb-12">
+        <div class="flex items-center space-x-4 text-sm text-gray-500 mb-4">
+          <a href={`/category/${article.category.slug}`} class="text-primary-600 hover:text-primary-700">
+            {article.category.name}
+          </a>
+          <span>·</span>
+          <time datetime={new Date(article.publishedAt).toISOString()}>
+            {new Date(article.publishedAt).toLocaleDateString('zh-CN', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            })}
+          </time>
+          <span>·</span>
+          <span>{article.readingTime} 分钟阅读</span>
+        </div>
+        
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">
+          {article.title}
+        </h1>
+        
+        <div class="flex items-center space-x-4">
+          <div class="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold">
+            {article.author?.name?.charAt(0) || 'A'}
+          </div>
+          <div>
+            <p class="font-medium">{article.author?.name || 'Admin'}</p>
+            <p class="text-sm text-gray-500">作者</p>
+          </div>
+        </div>
+      </header>
+      
+      {article.coverImage && (
+        <figure class="mb-12">
+          <img 
+            src={article.coverImage}
+            alt={article.title}
+            class="w-full rounded-lg"
+          />
+        </figure>
+      )}
+      
+      <div class="prose prose-lg max-w-none mb-12" set:html={article.content} />
+      
+      <div class="flex flex-wrap gap-2 mb-12">
+        {article.tags.map((tag) => (
+          <a 
+            href={`/tag/${tag.slug}`}
+            class="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded-full hover:bg-gray-200 transition-colors"
+          >
+            #{tag.name}
+          </a>
+        ))}
+      </div>
+      
+      <section class="bg-gray-50 rounded-lg p-8 mb-12">
+        <h3 class="text-xl font-bold mb-4">常见问题</h3>
+        <div class="space-y-4">
+          {faqItems.map((faq) => (
+            <div>
+              <h4 class="font-semibold mb-2">{faq.question}</h4>
+              <p class="text-gray-600">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      
+      <section>
+        <h3 class="text-xl font-bold mb-6">相关文章</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {relatedArticles.map((related) => (
+            <a href={`/blog/${related.slug}`} class="card hover:shadow-lg transition-shadow">
+              <h4 class="font-semibold mb-2 hover:text-primary-600 transition-colors">
+                {related.title}
+              </h4>
+              <p class="text-sm text-gray-600 line-clamp-2">
+                {related.excerpt}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </article>
+</PageLayout>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  items: Array<{
+    name: string;
+    url: string;
+  }>;
+}
+
+const { title, description, items } = Astro.props;
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": title,
+  "description": description,
+  "url": Astro.url.href,
+  "numberOfItems": items.length,
+  "itemListElement": items.map((item, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "url": item.url
+  })),
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Nav Site",
+    "url": "https://ai-nav-site.com"
+  }
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

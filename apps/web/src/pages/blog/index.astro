@@ -1,0 +1,110 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import WebsiteSchema from '@components/seo/WebsiteSchema.astro';
+
+const articles = [
+  {
+    title: 'Astro 4.0 完全指南',
+    slug: 'astro-4-guide',
+    excerpt: '探索 Astro 4.0 的新特性和最佳实践，帮助你构建更快、更高效的网站。',
+    category: { name: '前端开发', slug: 'frontend' },
+    tags: [
+      { name: 'Astro', slug: 'astro' },
+      { name: '前端', slug: 'frontend' }
+    ],
+    publishedAt: new Date('2024-01-15'),
+    readingTime: 8
+  },
+  {
+    title: 'Go 1.22 新特性解析',
+    slug: 'go-1-22-features',
+    excerpt: '深入了解 Go 1.22 带来的新特性和性能提升，让你的 Go 项目更上一层楼。',
+    category: { name: '后端开发', slug: 'backend' },
+    tags: [
+      { name: 'Go', slug: 'golang' },
+      { name: '后端', slug: 'backend' }
+    ],
+    publishedAt: new Date('2024-01-10'),
+    readingTime: 10
+  },
+  {
+    title: 'SEO 和 GEO 优化完全指南',
+    slug: 'seo-geo-optimization',
+    excerpt: '掌握 SEO 和 GEO（AI 优化）技巧，让你的网站在搜索引擎和 AI 时代脱颖而出。',
+    category: { name: 'SEO', slug: 'seo' },
+    tags: [
+      { name: 'SEO', slug: 'seo' },
+      { name: 'GEO', slug: 'geo' }
+    ],
+    publishedAt: new Date('2024-01-05'),
+    readingTime: 12
+  },
+  {
+    title: 'Vue 3.4 新特性抢先看',
+    slug: 'vue-3-4-preview',
+    excerpt: 'Vue 3.4 带来了许多令人兴奋的新特性，让我们一起来了解它们。',
+    category: { name: '前端开发', slug: 'frontend' },
+    tags: [
+      { name: 'Vue', slug: 'vue' },
+      { name: '前端', slug: 'frontend' }
+    ],
+    publishedAt: new Date('2024-01-01'),
+    readingTime: 6
+  }
+];
+
+const categories = [
+  { name: '全部', slug: 'all', count: 24 },
+  { name: '前端开发', slug: 'frontend', count: 8 },
+  { name: '后端开发', slug: 'backend', count: 6 },
+  { name: 'AI', slug: 'ai', count: 5 },
+  { name: 'SEO', slug: 'seo', count: 3 },
+  { name: 'DevOps', slug: 'devops', count: 2 }
+];
+---
+
+<PageLayout title="博客" description="探索最新的技术文章和教程">
+  <WebsiteSchema />
+  
+  <section class="py-12 bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+      <h1 class="text-4xl font-bold mb-4">博客</h1>
+      <p class="text-gray-400">探索最新的技术文章和教程</p>
+    </div>
+  </section>
+  
+  <section class="py-8 bg-white border-b">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-wrap gap-2">
+        {categories.map((category) => (
+          <a
+            href={category.slug === 'all' ? '/blog' : `/blog/category/${category.slug}`}
+            class="px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-primary-100 hover:text-primary-700 transition-colors"
+          >
+            {category.name} ({category.count})
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {articles.map((article) => (
+          <ArticleCard {...article} />
+        ))}
+      </div>
+      
+      <div class="mt-12 flex justify-center">
+        <nav class="flex gap-2">
+          <button class="px-4 py-2 rounded bg-primary-600 text-white">1</button>
+          <a href="/blog/page/2" class="px-4 py-2 rounded bg-gray-100 text-gray-700 hover:bg-gray-200">2</a>
+          <a href="/blog/page/3" class="px-4 py-2 rounded bg-gray-100 text-gray-700 hover:bg-gray-200">3</a>
+          <a href="/blog/page/2" class="px-4 py-2 rounded bg-gray-100 text-gray-700 hover:bg-gray-200">下一页 →</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+</PageLayout>

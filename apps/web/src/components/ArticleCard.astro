@@ -1,0 +1,89 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage?: string;
+  category?: {
+    name: string;
+    slug: string;
+  };
+  tags?: Array<{
+    name: string;
+    slug: string;
+  }>;
+  publishedAt: Date;
+  readingTime?: number;
+}
+
+const { 
+  title, 
+  slug, 
+  excerpt, 
+  coverImage,
+  category,
+  tags,
+  publishedAt,
+  readingTime 
+} = Astro.props;
+
+const formattedDate = new Date(publishedAt).toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="card hover:shadow-lg transition-shadow">
+  {coverImage && (
+    <a href={`/blog/${slug}`} class="block mb-4">
+      <img 
+        src={coverImage} 
+        alt={title}
+        class="w-full h-48 object-cover rounded-lg"
+        loading="lazy"
+      />
+    </a>
+  )}
+  
+  <div class="flex items-center space-x-2 text-sm text-gray-500 mb-3">
+    {category && (
+      <a href={`/category/${category.slug}`} class="text-primary-600 hover:text-primary-700">
+        {category.name}
+      </a>
+    )}
+    {category && <span>·</span>}
+    <time datetime={new Date(publishedAt).toISOString()}>
+      {formattedDate}
+    </time>
+    {readingTime && (
+      <>
+        <span>·</span>
+        <span>{readingTime} 分钟阅读</span>
+      </>
+    )}
+  </div>
+  
+  <h3 class="text-xl font-bold mb-2">
+    <a href={`/blog/${slug}`} class="text-gray-900 hover:text-primary-600 transition-colors">
+      {title}
+    </a>
+  </h3>
+  
+  <p class="text-gray-600 mb-4 line-clamp-3">
+    {excerpt}
+  </p>
+  
+  {tags && tags.length > 0 && (
+    <div class="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <a 
+          href={`/tag/${tag.slug}`}
+          class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded hover:bg-gray-200 transition-colors"
+        >
+          {tag.name}
+        </a>
+      ))}
+    </div>
+  )}
+</article>

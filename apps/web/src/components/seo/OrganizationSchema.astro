@@ -1,0 +1,21 @@
+---
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AI Nav Site",
+  "url": "https://ai-nav-site.com",
+  "logo": "https://ai-nav-site.com/logo.png",
+  "description": "Your AI Tools Navigation Hub",
+  "sameAs": [
+    "https://github.com/ai-nav-site",
+    "https://twitter.com/ai-nav-site"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "contact@ai-nav-site.com"
+  }
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

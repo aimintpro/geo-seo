@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>AI Nav Site</ShortName>
+  <Description>搜索 AI 工具、技术文章和教程</Description>
+  <Url type="text/html" template="https://ai-nav-site.com/search?q={searchTerms}"/>
+  <Url type="application/rss+xml" template="https://ai-nav-site.com/search/rss?q={searchTerms}"/>
+  <Query role="example" searchTerms="Astro"/>
+  <Language>zh-CN</Language>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <InputEncoding>UTF-8</InputEncoding>
+</OpenSearchDescription>

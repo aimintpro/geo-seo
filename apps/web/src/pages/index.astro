@@ -1,0 +1,170 @@
+---
+import PageLayout from '@layouts/PageLayout.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import WebsiteSchema from '@components/seo/WebsiteSchema.astro';
+import OrganizationSchema from '@components/seo/OrganizationSchema.astro';
+
+const latestArticles = [
+  {
+    title: 'Astro 4.0 完全指南',
+    slug: 'astro-4-guide',
+    excerpt: '探索 Astro 4.0 的新特性和最佳实践，帮助你构建更快、更高效的网站。',
+    category: { name: '前端开发', slug: 'frontend' },
+    tags: [
+      { name: 'Astro', slug: 'astro' },
+      { name: '前端', slug: 'frontend' }
+    ],
+    publishedAt: new Date('2024-01-15'),
+    readingTime: 8
+  },
+  {
+    title: 'Go 1.22 新特性解析',
+    slug: 'go-1-22-features',
+    excerpt: '深入了解 Go 1.22 带来的新特性和性能提升，让你的 Go 项目更上一层楼。',
+    category: { name: '后端开发', slug: 'backend' },
+    tags: [
+      { name: 'Go', slug: 'golang' },
+      { name: '后端', slug: 'backend' }
+    ],
+    publishedAt: new Date('2024-01-10'),
+    readingTime: 10
+  },
+  {
+    title: 'SEO 和 GEO 优化完全指南',
+    slug: 'seo-geo-optimization',
+    excerpt: '掌握 SEO 和 GEO（AI 优化）技巧，让你的网站在搜索引擎和 AI 时代脱颖而出。',
+    category: { name: 'SEO', slug: 'seo' },
+    tags: [
+      { name: 'SEO', slug: 'seo' },
+      { name: 'GEO', slug: 'geo' }
+    ],
+    publishedAt: new Date('2024-01-05'),
+    readingTime: 12
+  }
+];
+
+const navCategories = [
+  {
+    name: 'AI 写作工具',
+    slug: 'ai-writing',
+    icon: '✍️',
+    count: 24
+  },
+  {
+    name: 'AI 图像工具',
+    slug: 'ai-image',
+    icon: '🎨',
+    count: 18
+  },
+  {
+    name: 'AI 代码助手',
+    slug: 'ai-code',
+    icon: '💻',
+    count: 15
+  },
+  {
+    name: 'AI 视频工具',
+    slug: 'ai-video',
+    icon: '🎬',
+    count: 12
+  },
+  {
+    name: 'AI 音频工具',
+    slug: 'ai-audio',
+    icon: '🎵',
+    count: 9
+  },
+  {
+    name: 'AI 办公助手',
+    slug: 'ai-office',
+    icon: '📊',
+    count: 21
+  }
+];
+---
+
+<PageLayout title="首页" description="AI Nav Site - 探索最新的人工智能工具和资源导航平台">
+  <WebsiteSchema />
+  <OrganizationSchema />
+  
+  <section class="py-16 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        探索 AI 工具的世界
+      </h1>
+      <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+        发现最新的人工智能工具和资源，提升你的工作效率
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/nav" class="btn bg-white text-primary-700 hover:bg-gray-100">
+          浏览工具
+        </a>
+        <a href="/blog" class="btn bg-primary-700 text-white hover:bg-primary-800">
+          阅读博客
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold mb-4">AI 工具分类</h2>
+        <p class="text-gray-600">探索各类 AI 工具，找到最适合你的解决方案</p>
+      </div>
+      
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {navCategories.map((category) => (
+          <a 
+            href={`/nav/${category.slug}`}
+            class="card text-center hover:shadow-lg transition-shadow group"
+          >
+            <div class="text-4xl mb-3">{category.icon}</div>
+            <h3 class="font-semibold mb-1 group-hover:text-primary-600 transition-colors">
+              {category.name}
+            </h3>
+            <p class="text-sm text-gray-500">{category.count} 个工具</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-3xl font-bold">最新文章</h2>
+        <a href="/blog" class="text-primary-600 hover:text-primary-700 font-medium">
+          查看全部 →
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {latestArticles.map((article) => (
+          <ArticleCard {...article} />
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <section class="py-16">
+    <div class="container mx-auto px-4">
+      <div class="bg-primary-50 rounded-2xl p-8 md:p-12 text-center">
+        <h2 class="text-3xl font-bold mb-4">准备好开始探索了吗？</h2>
+        <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+          订阅我们的更新，第一时间获取最新的 AI 工具和教程
+        </p>
+        <form class="max-w-md mx-auto flex gap-2">
+          <input 
+            type="email"
+            placeholder="输入你的邮箱"
+            class="input flex-1"
+          />
+          <button type="submit" class="btn-primary">
+            订阅
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</PageLayout>

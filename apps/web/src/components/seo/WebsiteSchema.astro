@@ -1,0 +1,20 @@
+---
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "AI Nav Site",
+  "url": "https://ai-nav-site.com",
+  "description": "Your AI Tools Navigation Hub",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://ai-nav-site.com/search?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  },
+  "inLanguage": "zh-CN"
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

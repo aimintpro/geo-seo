@@ -1,0 +1,52 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  url: string;
+  logo?: string;
+  color?: string;
+}
+
+const { title, description, url, logo, color = '#0ea5e9' } = Astro.props;
+---
+
+<a 
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="card flex items-start space-x-4 hover:shadow-lg transition-shadow group"
+>
+  {logo ? (
+    <img 
+      src={logo} 
+      alt={title}
+      class="w-12 h-12 object-contain rounded"
+      loading="lazy"
+    />
+  ) : (
+    <div 
+      class="w-12 h-12 rounded flex items-center justify-center text-white font-bold text-xl"
+      style={`background-color: ${color}`}
+    >
+      {title.charAt(0).toUpperCase()}
+    </div>
+  )}
+  
+  <div class="flex-1 min-w-0">
+    <h3 class="font-bold text-gray-900 group-hover:text-primary-600 transition-colors mb-1">
+      {title}
+    </h3>
+    <p class="text-sm text-gray-600 line-clamp-2">
+      {description}
+    </p>
+  </div>
+  
+  <svg 
+    class="w-5 h-5 text-gray-400 group-hover:text-primary-600 transition-colors flex-shrink-0"
+    fill="none" 
+    stroke="currentColor" 
+    viewBox="0 0 24 24"
+  >
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+  </svg>
+</a>
